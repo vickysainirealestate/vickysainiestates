@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vickysainiestates.com/sitemap.xml
+Sitemap: https://vickysainiestates.in/sitemap.xml
