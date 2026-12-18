@@ -98,3 +98,5 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
 @media(max-width:900px){.search-form{grid-template-columns:1fr}.listing-card{grid-template-columns:1fr}.listing-card img{min-height:240px}}
 
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:24px}.project-card{display:block}.project-card .listing-body{padding:26px}.project-card h3{font-size:24px}
+
+.listing-card img{max-height:420px}
