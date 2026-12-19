@@ -14,3 +14,5 @@ openWhatsApp('Hello Vicky Saini Estates, I am searching for a property.\nLocatio
 const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
 
 const gTrack=document.getElementById('gTrack');if(gTrack){gTrack.innerHTML+=gTrack.innerHTML;}
+
+const rvEls=document.querySelectorAll('.rv');if(rvEls.length){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});rvEls.forEach(el=>io.observe(el));}else{rvEls.forEach(el=>el.classList.add('in'));}}
