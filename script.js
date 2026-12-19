@@ -12,3 +12,5 @@ const searchForm=document.getElementById('searchForm');
 if(searchForm)searchForm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);
 openWhatsApp('Hello Vicky Saini Estates, I am searching for a property.\nLocation: '+(clean(d.get('location'),80)||'Greater Faridabad')+'\nBudget: '+clean(d.get('budget'),40)+'\nType: '+clean(d.get('type'),40));});
 const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+
+const gTrack=document.getElementById('gTrack');if(gTrack){gTrack.innerHTML+=gTrack.innerHTML;}
