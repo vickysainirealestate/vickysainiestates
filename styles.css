@@ -102,3 +102,7 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
 .listing-card img{max-height:420px}
 
 .faq-section h2{color:#0b2340;margin-bottom:18px}.faq-item{background:#fff;border:1px solid #e3d9c2;border-radius:12px;padding:14px 18px;margin:10px 0}.faq-item summary{font-weight:700;color:#0b2340;cursor:pointer}.faq-item p{margin:10px 0 2px;color:#333;line-height:1.6}
+
+/* Brand logo */
+.brand-logo{height:54px;width:auto;display:block;flex:none}
+@media(max-width:640px){.brand-logo{height:44px}.brand strong{font-size:19px}}
