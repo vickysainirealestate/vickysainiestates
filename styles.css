@@ -121,3 +121,35 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
 .vdots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0}
 .vdots button.on{background:#d4af37;width:22px;border-radius:99px}
 @media(max-width:900px){.vslider,.vslide,.vslide img{min-height:240px}}
+
+/* Clean professional header/nav + search (2026-12-20 nav fix) */
+.site-header{position:sticky;top:0;z-index:1000;flex-wrap:nowrap;padding:12px 5vw}
+.brand{min-width:0;flex:none}.brand strong{white-space:nowrap}.brand small{white-space:nowrap}
+.nav{flex-wrap:nowrap;white-space:nowrap;gap:20px}
+.nav a{padding:8px 0}
+.menu-toggle{flex:none;width:44px;height:44px;border:1px solid #d8dee9;border-radius:12px;background:#fff;color:#08182c;font-size:22px;line-height:1;cursor:pointer}
+.tabs{background:#eef1f6;border-radius:999px;padding:5px;gap:4px;flex-wrap:nowrap;max-width:480px;margin:6px 6px 0}
+.tabs a{flex:1;text-align:center;padding:11px 10px;white-space:nowrap}
+.tabs a.active{background:#08182c;color:#fff;box-shadow:0 4px 12px rgba(8,24,44,.22)}
+.search-form input,.search-form select{width:100%;min-width:0}
+@media(max-width:1120px){
+ .menu-toggle{display:grid;place-items:center}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 5vw 18px;border-bottom:3px solid #c9a24b;box-shadow:0 24px 44px rgba(8,24,44,.18);max-height:calc(100dvh - 72px);overflow-y:auto}
+ .nav.open{display:flex}
+ .nav a{padding:15px 4px;font-size:16px;border-bottom:1px solid #edf0f5;color:#08182c}
+ .nav a:last-child{border-bottom:0}
+ .nav .nav-cta{margin-top:14px;padding:14px 18px;text-align:center;border-bottom:0;background:#25d366;color:#fff!important}
+}
+@media(max-width:640px){
+ .site-header{padding:10px 16px}
+ .brand{gap:10px}.brand-logo{height:42px}.brand strong{font-size:18px}.brand small{font-size:9px;letter-spacing:.16em}
+ .portal-hero{padding:42px 16px 104px}
+ .portal-hero h1{font-size:34px}.portal-hero p{font-size:16px;line-height:1.55}
+ .search-card{padding:12px;border-radius:16px;margin-top:26px}
+ .tabs{margin:0;max-width:none}.tabs a{padding:11px 6px;font-size:15px}
+ .search-form{padding:16px 2px 4px;gap:12px}
+ .btn-search{width:100%;padding:16px}
+ .chips{padding:12px 2px 4px}
+ .floating-wa{right:16px;bottom:16px;width:54px;height:54px}
+ .footer{padding-bottom:104px}
+}

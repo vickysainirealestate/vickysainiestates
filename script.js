@@ -1,8 +1,7 @@
 'use strict';
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('.nav');
-if(toggle&&nav){toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));}
+if(toggle&&nav){const setMenu=open=>{nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');toggle.textContent=open?'✕':'☰';};toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));}
 const clean=(v,max)=>String(v||'').replace(/[<>]/g,'').trim().slice(0,max);
 const openWhatsApp=msg=>{window.open('https://wa.me/919650581258?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');};
 const ef=document.getElementById('enquiryForm');
