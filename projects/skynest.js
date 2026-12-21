@@ -135,4 +135,29 @@
     if (label) label.textContent = v < 0.4 ? 'Afternoon' : (v < 0.75 ? 'Sunset' : 'Evening');
   }
   if (range) { range.addEventListener('input', sunset); sunset(); }
+
+  /* project film: load video data only on tap (keeps page light) */
+  var filmBtn = document.getElementById('skynestFilmPlay');
+  var film = document.getElementById('skynestFilm');
+  if (filmBtn && film) {
+    filmBtn.addEventListener('click', function () {
+      filmBtn.querySelector('b').textContent = 'Loading film...';
+      var s = document.createElement('script');
+      s.src = 'skynest-video-data.js';
+      s.onload = function () {
+        try {
+          var bin = atob(window.__SKYNEST_VIDEO_B64__);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          film.src = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+        } catch (e) {
+          film.src = 'data:video/mp4;base64,' + window.__SKYNEST_VIDEO_B64__;
+        }
+        filmBtn.style.display = 'none';
+        film.play();
+      };
+      s.onerror = function () { filmBtn.querySelector('b').textContent = 'Could not load — tap to retry'; };
+      document.body.appendChild(s);
+    }, { once: false });
+  }
 })();
