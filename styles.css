@@ -153,3 +153,22 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
  .floating-wa{right:16px;bottom:16px;width:54px;height:54px}
  .footer{padding-bottom:104px}
 }
+
+/* Property calculators */
+.calc-wrap{max-width:900px}.calc-intro{line-height:1.7;font-size:17px}
+.calc-card{background:#fff;border:1px solid #e3d9bd;border-top:5px solid #c9a227;border-radius:14px;padding:26px;box-shadow:0 14px 36px rgba(8,24,44,.10);margin:26px 0}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc-field{display:grid;gap:7px;font-weight:700;color:#08182c}
+.calc-field input,.calc-field select{width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #cbd5e1;border-radius:9px;font:inherit;font-weight:600;background:#fbfaf6;color:#08182c}
+.calc-field input:focus,.calc-field select:focus{outline:2px solid #c9a227;border-color:#c9a227}
+.calc-result{margin-top:22px;background:#08182c;color:#fff;border-radius:12px;padding:8px 20px}
+.calc-row{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.45}
+.calc-row:last-child{border-bottom:0}.calc-row strong{color:#e8c766;text-align:right;white-space:nowrap}
+.calc-row-main{font-size:19px}.calc-row-main strong{font-size:22px}
+.calc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.calc-note{background:#fff8e6;border-left:5px solid #c9a227;padding:14px 16px;border-radius:8px;line-height:1.65}
+.calc-warn{color:#ffd98a;line-height:1.6}
+.calc-schedule{margin:6px 0 14px}.calc-schedule summary{cursor:pointer;color:#e8c766;font-weight:700;padding:10px 0}
+.calc-schedule table{width:100%;border-collapse:collapse;font-size:14px}.calc-schedule th,.calc-schedule td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14);text-align:right}.calc-schedule th:first-child,.calc-schedule td:first-child{text-align:left}
+.calc-related{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}.calc-related a{background:#08182c;color:#e8c766;text-decoration:none;font-weight:700;padding:11px 15px;border-radius:999px}
+@media(max-width:640px){.calc-fields{grid-template-columns:1fr}.calc-card{padding:19px}.calc-row-main strong{font-size:19px}.calc-row strong{white-space:normal}}
