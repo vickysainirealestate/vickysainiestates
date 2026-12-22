@@ -2,8 +2,8 @@
 /* Vicky Saini Estates — AI Assistant chat (runs fully in the browser).
    Nothing is stored or sent until the visitor taps the WhatsApp button. */
 var WA_NUMBER = '919650581258';
-var GREETING = 'Namaste, Vicky Saini Estates mein aapka swagat hai. Main Vicky ji ka AI assistant bol raha hoon. Aapko Greater Faridabad mein flat, builder floor ya plot chahiye, ya apni property bechni hai?';
-var PRICE_REFUSAL = 'Exact price aur availability Vicky ji personally confirm karke batayenge, taaki galat jaankari na jaye. Main aapki requirement note kar deta hoon — Vicky ji aapko call karke sahi jaankari denge. WhatsApp: 96505 81258.';
+var GREETING = 'Namaste, Vicky Saini Estates mein aapka swagat hai. Main Vicky Saini ka AI assistant bol raha hoon. Aapko Greater Faridabad mein flat, builder floor ya plot chahiye, ya apni property bechni hai?';
+var PRICE_REFUSAL = 'Exact price aur availability Vicky Saini personally confirm karke batayenge, taaki galat jaankari na jaye. Main aapki requirement note kar deta hoon — Vicky Saini aapko call karke sahi jaankari denge. WhatsApp: 96505 81258.';
 
 var FLOWS = {
   buyFlat:   { label: 'Buy Flat',        want: 'Buy',           type: 'Flat' },
@@ -24,7 +24,7 @@ function stepsFor(flowKey) {
       options: flowKey === 'plot' ? ['100 gaj', '150 gaj', '180 gaj', '250 gaj', '350+ gaj'] : ['2 BHK', '3 BHK', '4 BHK', '3 BHK + Store'], input: 'text', placeholder: 'Ya size likhein' }
   ];
   if (!price) steps.push({ key: 'budget',
-    q: sell ? 'Aap kitni price expect kar rahe hain? (sirf andaaza, final Vicky ji confirm karenge)' : rent ? 'Monthly rent budget kitna hai?' : 'Aapka budget kitna hai?',
+    q: sell ? 'Aap kitni price expect kar rahe hain? (sirf andaaza, final Vicky Saini confirm karenge)' : rent ? 'Monthly rent budget kitna hai?' : 'Aapka budget kitna hai?',
     options: sell ? ['₹50–70 lakh', '₹70 lakh–₹1 Cr', '₹1–1.5 Cr', '₹1.5 Cr+']
       : rent ? ['₹15,000 tak', '₹15–25,000', '₹25,000+']
       : ['₹60 lakh tak', '₹60 lakh–₹1 Cr', '₹1–1.5 Cr', '₹1.5 Cr+'],
@@ -32,8 +32,8 @@ function stepsFor(flowKey) {
   if (!price) steps.push({ key: 'timeline',
     q: sell ? 'Kab tak bechna chahte hain?' : 'Kab tak lena chahte hain?',
     options: ['Turant / 1 month ke andar', '1–3 month', '3 month se zyada', 'Abhi sirf dekh raha hoon'] });
-  steps.push({ key: 'phone', q: 'Aapka mobile / WhatsApp number bata dijiye, taaki Vicky ji call kar sakein.', input: 'tel', placeholder: '10-digit mobile number' });
-  steps.push({ key: 'callback', q: 'Vicky ji kab call karein?',
+  steps.push({ key: 'phone', q: 'Aapka mobile / WhatsApp number bata dijiye, taaki Vicky Saini call kar sakein.', input: 'tel', placeholder: '10-digit mobile number' });
+  steps.push({ key: 'callback', q: 'Vicky Saini kab call karein?',
     options: ['Aaj hi', 'Kal', 'Subah 10–12', 'Shaam 5–7', 'Kabhi bhi (10 AM–7 PM)'] });
   return steps;
 }
@@ -47,7 +47,7 @@ function validPhone(v) {
 
 function verifiedNote(flowKey, sector) {
   var s = String(sector || '');
-  var tail = ' Ye indicative hai — final price aur availability Vicky ji enquiry par personally confirm karenge.';
+  var tail = ' Ye indicative hai — final price aur availability Vicky Saini enquiry par personally confirm karenge.';
   if (flowKey === 'builderFloor' && /85/.test(s)) return 'Sector 85 mein 3 BHK East-facing builder floor ka ek verified option ₹1.44 Cr ke aas-paas hai.' + tail;
   if (flowKey === 'builderFloor' && /89/.test(s)) return 'Sector 89 mein 3 BHK builder floors ₹1.15 Cr se shuru hain — kul 82 verified builder-floor options hain.' + tail;
   if (flowKey === 'builderFloor' && /98/.test(s)) return 'Sector 98 mein builder floor option ₹1.35 Cr ke aas-paas hai.' + tail;
@@ -86,7 +86,7 @@ function summaryText(flowKey, a) {
 }
 
 function waLink(flowKey, a) {
-  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Namaste Vicky ji, maine website ke AI Assistant se enquiry ki hai.\n\n' + summaryText(flowKey, a));
+  return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Namaste Vicky Saini, maine website ke AI Assistant se enquiry ki hai.\n\n' + summaryText(flowKey, a));
 }
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -140,7 +140,7 @@ if (typeof document !== 'undefined') {
     function finish() {
       opts.innerHTML = ''; form.style.display = 'none';
       var sc = scoreLead(flow, answers);
-      bubble('Dhanyavaad, ' + (answers.name || '') + ' ji. Aapki requirement note ho gayi hai — ' + FLOWS[flow].label + ', ' + (answers.sector || '') + (answers.budget ? ', budget ' + answers.budget : '') + '. Vicky ji aapko ' + (answers.callback || 'jald') + ' call karenge. Aap WhatsApp par bhi message kar sakte hain: 96505 81258.', 'bot');
+      bubble('Dhanyavaad, ' + (answers.name || '') + ' ji. Aapki requirement note ho gayi hai — ' + FLOWS[flow].label + ', ' + (answers.sector || '') + (answers.budget ? ', budget ' + answers.budget : '') + '. Vicky Saini aapko ' + (answers.callback || 'jald') + ' call karenge. Aap WhatsApp par bhi message kar sakte hain: 96505 81258.', 'bot');
       result.hidden = false;
       document.getElementById('aiScore').textContent = sc.level + ' lead — ' + sc.reason;
       document.getElementById('aiSummary').textContent = summaryText(flow, answers);
