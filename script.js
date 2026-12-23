@@ -55,7 +55,7 @@ document.querySelectorAll('.vslider').forEach(function(s){
   var loaded=false;
   function openPanel(){
     panel.hidden=false;
-    if(!loaded){loaded=true;var s=document.createElement('script');s.src='ai-assistant.js?v=20261223en';document.body.appendChild(s);}
+    if(!loaded){loaded=true;var s=document.createElement('script');s.src='ai-assistant.js?v=20261223voice2';document.body.appendChild(s);}
   }
   btn.addEventListener('click',function(){panel.hidden?openPanel():panel.hidden=true;});
   panel.querySelector('.ai-panel-close').addEventListener('click',function(){panel.hidden=true;});

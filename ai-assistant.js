@@ -104,19 +104,60 @@ if (typeof document !== 'undefined') {
     if (!box) return;
     var flow = null, steps = [], idx = 0, answers = {};
     var started = false, voiceOn = true, recog = null, listening = false, introPlaying = false;
+    var micSupported = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     var startPanel = document.getElementById('aiStart'), voiceBar = document.getElementById('aiVoiceBar'),
         statusEl = document.getElementById('aiStatus'), micBtn = document.getElementById('aiMic'),
         toggleBtn = document.getElementById('aiVoiceToggle');
     function setStatus(t) { if (statusEl) statusEl.textContent = t || ''; }
-    function speak(text) {
-      if (!started || !voiceOn || introPlaying || !('speechSynthesis' in window)) return;
+    var ttsUnlocked = false, keepAlive = null;
+    function pickVoice() {
+      var vs = [];
+      try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      var en = null, def = null;
+      for (var i = 0; i < vs.length; i++) {
+        if (/^en[-_]IN/i.test(vs[i].lang)) return vs[i];
+        if (!en && /^en([-_]|$)/i.test(vs[i].lang)) en = vs[i];
+        if (!def && vs[i].default) def = vs[i];
+      }
+      return en || def || vs[0] || null;
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.getVoices(); } catch (e) {}
+      if ('onvoiceschanged' in window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function () { pickVoice(); };
+    }
+    function unlockVoice() {
+      // iPhone Safari only allows speech that starts inside a tap.
+      // This silent utterance, spoken synchronously in the tap, unlocks
+      // speechSynthesis so later questions can be spoken.
+      if (!('speechSynthesis' in window) || ttsUnlocked) return;
       try {
-        var u = new SpeechSynthesisUtterance(String(text).replace(/₹/g, 'rupaye '));
-        u.lang = 'en-IN'; u.rate = 0.98;
-        var vs = window.speechSynthesis.getVoices() || [];
-        for (var i = 0; i < vs.length; i++) { if (/^en[-_]IN/i.test(vs[i].lang)) { u.voice = vs[i]; break; } }
+        var u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0; u.rate = 1;
+        var v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
         window.speechSynthesis.speak(u);
+        ttsUnlocked = true;
       } catch (e) {}
+    }
+    function speak(text) {
+      if (!started || !voiceOn || introPlaying) return;
+      if (!('speechSynthesis' in window)) { setStatus('Voice is not supported on this phone — please read and tap an option.'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(text).replace(/₹/g, 'rupaye '));
+        var v = pickVoice();
+        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+        u.rate = 0.98; u.volume = 1;
+        u.onend = u.onerror = function () { if (keepAlive) { clearInterval(keepAlive); keepAlive = null; } };
+        window.speechSynthesis.speak(u);
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        if (keepAlive) clearInterval(keepAlive);
+        keepAlive = setInterval(function () {
+          try {
+            if (window.speechSynthesis.speaking && window.speechSynthesis.paused) window.speechSynthesis.resume();
+            if (!window.speechSynthesis.speaking && !window.speechSynthesis.pending) { clearInterval(keepAlive); keepAlive = null; }
+          } catch (e) { clearInterval(keepAlive); keepAlive = null; }
+        }, 1000);
+      } catch (e) { setStatus('Voice could not start — please read and tap an option.'); }
     }
     function stopSpeaking() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {} }
 
@@ -198,24 +239,28 @@ if (typeof document !== 'undefined') {
       }
       answer(v);
     }
+    var introAudio = null;
     function beginVoice() {
       started = true; voiceOn = true;
+      unlockVoice();
+      introPlaying = true;
+      var played = false;
+      function afterIntro() { if (!played) { played = true; introPlaying = false; setStatus(micSupported ? 'Answer by speaking, tapping or typing.' : 'Mic is not supported on this phone — tap an option or type.'); speak(GREETING); } }
+      try {
+        if (!introAudio) { introAudio = new Audio(VOICE_INTRO); introAudio.preload = 'auto'; }
+        introAudio.onended = afterIntro;
+        introAudio.onerror = afterIntro;
+        try { introAudio.currentTime = 0; } catch (e) {}
+        var p = introAudio.play();
+        if (p && p.catch) p.catch(afterIntro);
+        setTimeout(afterIntro, 6000);
+      } catch (e) { afterIntro(); }
       if (startPanel) startPanel.hidden = true;
       if (voiceBar) voiceBar.hidden = false;
       if (toggleBtn) { toggleBtn.textContent = '🔊 Voice: ON'; toggleBtn.classList.add('on'); toggleBtn.setAttribute('aria-pressed', 'true'); }
       setStatus('Playing Vicky Saini\'s recorded voice…');
-      introPlaying = true;
+      if (!('speechSynthesis' in window)) setStatus('Voice is not supported on this phone — please read and tap an option.');
       start();
-      var played = false;
-      function afterIntro() { if (!played) { played = true; introPlaying = false; setStatus('Answer by speaking, tapping or typing.'); speak(GREETING); } }
-      try {
-        var audio = new Audio(VOICE_INTRO);
-        audio.addEventListener('ended', afterIntro);
-        audio.addEventListener('error', afterIntro);
-        var p = audio.play();
-        if (p && p.catch) p.catch(afterIntro);
-        setTimeout(afterIntro, 5000);
-      } catch (e) { afterIntro(); }
     }
     var startBtn = document.getElementById('aiStartBtn');
     if (startBtn) startBtn.addEventListener('click', beginVoice);
@@ -224,11 +269,11 @@ if (typeof document !== 'undefined') {
       toggleBtn.textContent = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
       toggleBtn.classList.toggle('on', voiceOn);
       toggleBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
-      if (!voiceOn) stopSpeaking();
+      if (!voiceOn) stopSpeaking(); else { unlockVoice(); speak('Voice is on.'); }
     });
     if (micBtn) micBtn.addEventListener('click', function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { setStatus('Voice input is not supported in this browser — please type or tap an option.'); bubble('Voice input does not work in this browser. No problem — please type your answer or tap an option below.', 'bot'); return; }
+      if (!SR) { setStatus('Mic is not supported on this phone — tap an option or type.'); bubble('Mic does not work on this phone. No problem — please tap an option below or type your answer.', 'bot'); return; }
       if (listening && recog) { try { recog.stop(); } catch (e) {} return; }
       stopSpeaking();
       recog = new SR(); recog.lang = 'en-IN'; recog.interimResults = true; recog.maxAlternatives = 1;
@@ -251,6 +296,7 @@ if (typeof document !== 'undefined') {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
       else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
     });
+    if (micBtn && !micSupported) { micBtn.textContent = '🎙 Mic not supported'; micBtn.setAttribute('aria-label', 'Microphone not supported on this phone, tap an option or type'); }
     bubble('Hello! Tap “Start Talking” above — you will first hear Vicky Saini\'s own recorded voice, then the AI Assistant will ask you a few questions.', 'bot');
     form.style.display = 'none';
   }
