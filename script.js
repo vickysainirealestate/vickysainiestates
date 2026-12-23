@@ -28,3 +28,36 @@ document.querySelectorAll('.vslider').forEach(function(s){
  s.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;reset();},{passive:true});
  go(0);reset();
 });
+
+// Floating AI Assistant button (above WhatsApp) with slide-up chat panel
+(function(){
+  if(!document.querySelector('.floating-wa'))return;
+  if(/ai-assistant\.html$/.test(location.pathname))return;
+  var btn=document.createElement('button');
+  btn.className='floating-ai';btn.type='button';
+  btn.setAttribute('aria-label','Talk to the AI Assistant');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI</span>';
+  var panel=document.createElement('div');
+  panel.className='ai-panel';panel.hidden=true;
+  panel.setAttribute('role','dialog');panel.setAttribute('aria-label','AI Assistant chat');
+  panel.innerHTML=
+   '<div class="ai-panel-head"><div class="ai-avatar">V</div><div><strong>Vicky Saini&rsquo;s AI Assistant</strong><small>AI assistant, not Vicky Saini &middot; Sectors 75&ndash;89 | 119&ndash;121</small></div><button class="ai-panel-close" type="button" aria-label="Close AI Assistant">&times;</button></div>'
+  +'<div class="ai-panel-body">'
+  +'<div class="ai-start" id="aiStart"><button class="ai-start-btn" id="aiStartBtn" type="button">&#127908; Start Talking</button><p>The intro plays in <strong>Vicky Saini&rsquo;s own recorded voice</strong>, then the AI Assistant asks one question at a time. Answer by speaking, tapping or typing.</p></div>'
+  +'<div class="ai-voicebar" id="aiVoiceBar" hidden><button id="aiVoiceToggle" type="button" class="on" aria-pressed="true">&#128266; Voice: ON</button><span class="ai-status" id="aiStatus"></span></div>'
+  +'<div class="ai-chat" id="aiChat" aria-live="polite"></div>'
+  +'<div class="ai-options" id="aiOptions"></div>'
+  +'<form class="ai-form" id="aiForm"><input id="aiInput" autocomplete="off" aria-label="Type your answer"><button class="ai-mic" id="aiMic" type="button" aria-label="Answer by speaking">&#127908; Speak</button><button class="btn btn-gold" type="submit">Send</button></form>'
+  +'<div class="ai-result" id="aiResult" hidden><h2 style="font-size:20px">Your Enquiry Summary</h2><p><strong id="aiScore"></strong></p><pre id="aiSummary"></pre>'
+  +'<div class="ai-actions"><a class="btn btn-wa" id="aiWa" href="https://wa.me/919650581258" target="_blank" rel="noopener">Send to Vicky Saini on WhatsApp</a><button class="btn btn-outline-dark" id="aiCopy" type="button">Copy Summary</button><button class="btn btn-outline-dark" id="aiRestart" type="button">Start Again</button></div></div>'
+  +'</div>';
+  document.body.appendChild(btn);document.body.appendChild(panel);
+  var loaded=false;
+  function openPanel(){
+    panel.hidden=false;
+    if(!loaded){loaded=true;var s=document.createElement('script');s.src='ai-assistant.js?v=20261223en';document.body.appendChild(s);}
+  }
+  btn.addEventListener('click',function(){panel.hidden?openPanel():panel.hidden=true;});
+  panel.querySelector('.ai-panel-close').addEventListener('click',function(){panel.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.hidden=true;});
+})();
