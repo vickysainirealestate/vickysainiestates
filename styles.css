@@ -172,3 +172,45 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
 .calc-schedule table{width:100%;border-collapse:collapse;font-size:14px}.calc-schedule th,.calc-schedule td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14);text-align:right}.calc-schedule th:first-child,.calc-schedule td:first-child{text-align:left}
 .calc-related{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}.calc-related a{background:#08182c;color:#e8c766;text-decoration:none;font-weight:700;padding:11px 15px;border-radius:999px}
 @media(max-width:640px){.calc-fields{grid-template-columns:1fr}.calc-card{padding:19px}.calc-row-main strong{font-size:19px}.calc-row strong{white-space:normal}}
+
+/* Floating AI Assistant (above WhatsApp) + slide-up chat panel */
+.floating-ai{position:fixed;right:20px;bottom:90px;width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#050f1d,#173a5e);border:2px solid #c9a24b;color:#e8c766;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;cursor:pointer;box-shadow:0 10px 26px rgba(8,24,44,.35);z-index:31;font:inherit;padding:0}
+.floating-ai svg{width:24px;height:24px}
+.floating-ai span{font-size:10px;font-weight:800;letter-spacing:.08em;line-height:1}
+.floating-ai:hover{transform:translateY(-2px)}
+.ai-panel{position:fixed;right:20px;bottom:160px;width:min(400px,calc(100vw - 32px));height:min(640px,calc(100dvh - 180px));background:#fff;border:1px solid #e3d9bd;border-radius:20px;box-shadow:0 24px 60px rgba(8,24,44,.35);z-index:32;display:flex;flex-direction:column;overflow:hidden}
+.ai-panel[hidden]{display:none}
+.ai-panel-head{background:linear-gradient(135deg,#050f1d,#173a5e);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.ai-panel-head .ai-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid #c9a24b;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;color:#e8c766}
+.ai-panel-head strong{display:block;font-size:15.5px}.ai-panel-head small{color:#c7d3e2;font-size:12.5px}
+.ai-panel-close{margin-left:auto;background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;flex:0 0 34px}
+.ai-panel-body{flex:1;display:flex;flex-direction:column;min-height:0;background:#faf6ec}
+.ai-panel .ai-chat{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
+.ai-panel .ai-msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.5;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.ai-panel .ai-msg.bot{background:#fff;border:1px solid #e7ddc4;border-bottom-left-radius:4px;align-self:flex-start}
+.ai-panel .ai-msg.me{background:#173a5e;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.ai-panel .ai-options{padding:4px 14px;display:flex;flex-wrap:wrap;gap:8px}
+.ai-panel .ai-chip{border:1.5px solid #c9a24b;background:#fff;color:#08182c;font:inherit;font-weight:600;font-size:14.5px;padding:9px 14px;border-radius:999px;cursor:pointer}
+.ai-panel .ai-chip:hover{background:#c9a24b}
+.ai-panel .ai-form{display:flex;gap:8px;padding:10px 14px 14px}
+.ai-panel .ai-form input{flex:1;min-width:0;padding:12px 14px;border:1px solid #cfc4ab;border-radius:999px;font:inherit;background:#fff}
+.ai-panel .ai-start{padding:20px 16px;text-align:center}
+.ai-panel .ai-start-btn{font-size:18px;font-weight:800;padding:16px 28px;border-radius:999px;border:none;background:linear-gradient(135deg,#b8860b,#c9a24b);color:#08182c;cursor:pointer;width:100%}
+.ai-panel .ai-start p{color:#5a6a8a;margin:12px 0 0;font-size:14px;line-height:1.55}
+.ai-panel .ai-voicebar{display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+.ai-panel .ai-voicebar button{border:1.5px solid #c9a24b;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer}
+.ai-panel .ai-voicebar button.on{background:#c9a24b}
+.ai-panel .ai-status{color:#5a6a8a;font-size:13px;flex:1;min-width:130px}
+.ai-panel .ai-mic{flex:0 0 auto;border:1.5px solid #c9a24b;background:#fff;border-radius:999px;padding:11px 14px;font:inherit;font-weight:800;cursor:pointer}
+.ai-panel .ai-mic.listening{background:#c0392b;color:#fff;border-color:#c0392b}
+.ai-panel .ai-result{margin:0 14px 14px;background:#fff;border:1px solid #e7ddc4;border-radius:14px;padding:16px;overflow-y:auto}
+.ai-panel .ai-result pre{background:#faf6ec;border:1px solid #e7ddc4;border-radius:10px;padding:12px;white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55}
+.ai-panel .ai-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media(max-width:640px){.floating-ai{right:16px;bottom:82px;width:54px;height:54px}.ai-panel{right:16px;left:16px;width:auto;bottom:148px;height:min(620px,calc(100dvh - 168px))}}
+/* Calculators in a row: swipeable on mobile, grid row on desktop */
+.calc-cards-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.calc-mini-card{flex:0 0 238px;scroll-snap-align:start;background:#fff;border:1px solid #e3e8f2;border-top:5px solid #c9a227;border-radius:16px;padding:20px;box-shadow:0 12px 30px rgba(8,24,44,.08);display:flex;flex-direction:column}
+.calc-mini-card h3{font-size:19px;line-height:1.3;margin:10px 0 8px}
+.calc-mini-card p{color:#52617a;font-size:14.5px;line-height:1.55;flex:1;margin:0 0 16px}
+.calc-mini-card .btn{align-self:flex-start;padding:11px 20px}
+@media(min-width:900px){.calc-cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));overflow:visible}.calc-mini-card{flex:none}}
