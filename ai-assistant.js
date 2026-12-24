@@ -13,7 +13,7 @@ var FLOWS = {
   buyFlat:   { label: 'Buy Flat',        want: 'Buy',           type: 'Flat' },
   builderFloor:{ label: 'Builder Floor', want: 'Buy',           type: 'Builder floor' },
   plot:      { label: 'Plot',            want: 'Buy',           type: 'Plot' },
-  sell:      { label: 'Sell Property',   want: 'Sell',          type: 'Property' },
+  sell:      { label: 'Sell',   want: 'Sell',          type: 'Property' },
   rent:      { label: 'Rent',            want: 'Rent',          type: 'Flat / Floor' },
   price:     { label: 'Price Enquiry',   want: 'Price enquiry', type: 'Property' }
 };
@@ -162,7 +162,7 @@ if (typeof document !== 'undefined') {
       progressLabel.textContent = done >= steps.length ? 'Done — your summary is ready below' : 'Step ' + (done + 1) + ' of ' + steps.length;
     }
     var replayBtn = document.createElement('button');
-    replayBtn.type = 'button'; replayBtn.textContent = '🔁 Replay';
+    replayBtn.type = 'button'; replayBtn.textContent = '🔁'; replayBtn.title = 'Replay';
     replayBtn.setAttribute('aria-label', 'Replay the current question');
     if (voiceBar) voiceBar.appendChild(replayBtn);
 
@@ -181,7 +181,7 @@ if (typeof document !== 'undefined') {
       var p = player.play();
       if (p && p.catch) p.catch(function () {
         playing = false;
-        setStatus('Tap 🔁 Replay to hear the question.');
+        setStatus('Tap replay to hear the question.');
       });
     }
     player.addEventListener('ended', function () { playing = false; pump(); });
@@ -198,7 +198,7 @@ if (typeof document !== 'undefined') {
     replayBtn.addEventListener('click', function () {
       if (!lastClip) return;
       voiceOn = true;
-      if (toggleBtn) { toggleBtn.textContent = '🔊 Voice: ON'; toggleBtn.classList.add('on'); toggleBtn.setAttribute('aria-pressed', 'true'); }
+      if (toggleBtn) { toggleBtn.textContent = '🔊'; toggleBtn.classList.add('on'); toggleBtn.setAttribute('aria-pressed', 'true'); }
       stopVoice(); queue.push(lastClip); pump();
     });
 
@@ -262,12 +262,12 @@ if (typeof document !== 'undefined') {
       flow = null; steps = []; idx = 0; answers = {};
       box.innerHTML = ''; result.hidden = true; setProgress();
       bubble(GREETING, 'bot', 'greeting');
-      showOptions(Object.keys(FLOWS).map(function (k) { return FLOWS[k].label; }), function (label) {
+      showOptions(Object.keys(FLOWS).filter(function (k) { return k !== 'price'; }).map(function (k) { return FLOWS[k].label; }), function (label) {
         flow = Object.keys(FLOWS).filter(function (k) { return FLOWS[k].label === label; })[0];
         bubble(label, 'me'); steps = stepsFor(flow); idx = 0; ask();
       });
       form.style.display = 'flex';
-      input.type = 'text'; input.placeholder = 'Speak or type — flat, floor, plot, or selling?'; input.value = '';
+      input.type = 'text'; input.placeholder = 'Type here… Hinglish works too'; input.value = '';
     }
     function pickFlowByText(v) {
       var t = String(v || '').toLowerCase();
@@ -298,8 +298,8 @@ if (typeof document !== 'undefined') {
       queue.push('intro');
       if (startPanel) startPanel.hidden = true;
       if (voiceBar) voiceBar.hidden = false;
-      if (toggleBtn) { toggleBtn.textContent = '🔊 Voice: ON'; toggleBtn.classList.add('on'); toggleBtn.setAttribute('aria-pressed', 'true'); }
-      setStatus(micSupported ? 'Answer by speaking, tapping or typing.' : 'Mic is not supported on this phone — tap an option or type.');
+      if (toggleBtn) { toggleBtn.textContent = '🔊'; toggleBtn.classList.add('on'); toggleBtn.setAttribute('aria-pressed', 'true'); }
+      setStatus(micSupported ? 'Speak, tap or type.' : 'Mic not supported here — tap or type.');
       start(); /* queues greeting clip after intro */
       pump();
     }
@@ -307,7 +307,7 @@ if (typeof document !== 'undefined') {
     if (startBtn) startBtn.addEventListener('click', beginVoice);
     if (toggleBtn) toggleBtn.addEventListener('click', function () {
       voiceOn = !voiceOn;
-      toggleBtn.textContent = voiceOn ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+      toggleBtn.textContent = voiceOn ? '🔊' : '🔇';
       toggleBtn.classList.toggle('on', voiceOn);
       toggleBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
       if (!voiceOn) stopVoice(); else playClip('voice_on');
@@ -318,7 +318,7 @@ if (typeof document !== 'undefined') {
       if (listening && recog) { try { recog.stop(); } catch (e) {} return; }
       stopVoice();
       recog = new SR(); recog.lang = 'en-IN'; recog.interimResults = true; recog.maxAlternatives = 1;
-      recog.onstart = function () { listening = true; micBtn.classList.add('listening'); micBtn.textContent = '⏹ Listening…'; setStatus('Please speak, I am listening…'); };
+      recog.onstart = function () { listening = true; micBtn.classList.add('listening'); micBtn.textContent = '⏹'; setStatus('Please speak, I am listening…'); };
       recog.onresult = function (ev) {
         var txt = '';
         for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
@@ -326,7 +326,7 @@ if (typeof document !== 'undefined') {
         if (ev.results[ev.results.length - 1].isFinal && txt.trim()) submitAnswer(txt);
       };
       recog.onerror = function () { setStatus('Could not hear you — please type or tap an option.'); };
-      recog.onend = function () { listening = false; micBtn.classList.remove('listening'); micBtn.textContent = '🎙 Speak'; };
+      recog.onend = function () { listening = false; micBtn.classList.remove('listening'); micBtn.textContent = '🎙'; };
       try { recog.start(); } catch (e) { setStatus('Microphone could not start — please type your answer.'); }
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); submitAnswer(input.value); });
@@ -337,8 +337,8 @@ if (typeof document !== 'undefined') {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
       else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); done(); }
     });
-    if (micBtn && !micSupported) { micBtn.textContent = '🎙 Mic not supported'; micBtn.setAttribute('aria-label', 'Microphone not supported on this phone, tap an option or type'); }
-    bubble('Hello! Tap “Start Talking” above — you will first hear Vicky Saini\'s own recorded voice, then the AI Assistant will ask you a few questions.', 'bot');
+    if (micBtn && !micSupported) { micBtn.textContent = '🎙'; micBtn.style.opacity = '.45'; micBtn.setAttribute('aria-label', 'Microphone not supported on this phone, tap an option or type'); }
+    bubble('Hello! Tap Start Talking — first you will hear Vicky Saini\'s own recorded voice.', 'bot');
     form.style.display = 'none';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAiAssistant);
