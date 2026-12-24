@@ -249,4 +249,48 @@ body{background:#f5f6fa;font-family:'DM Sans',Arial,sans-serif}h1,h2,h3{font-fam
 .listing-card[id]{scroll-margin-top:96px}
 @media(max-width:640px){.page-hero--compact{padding:34px 5vw 28px}.portal-section{padding-top:26px}.portal-media{height:180px}}
 
-/* Quick-fix polish 24 Dec 2026: one gold/navy, calm labels, monogram placeholders */.eyebrow{letter-spacing:.02em;text-transform:none;font-size:13px}.pg-icon{font-family:Georgia,serif;font-size:44px;font-weight:700;color:#c9a24b;border:1px solid rgba(201,162,75,.65);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:rgba(8,24,44,.35)}.pg-sector{text-transform:none;letter-spacing:.02em}.pg-note{font-size:11px;opacity:.85}.portal-gradient{background:linear-gradient(135deg,#08182c,#123c5c)}:focus-visible{outline:3px solid #c9a24b;outline-offset:2px}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Quick-fix polish 24 Dec 2026: one gold/navy, calm labels, monogram tiles */.eyebrow{letter-spacing:.02em;text-transform:none;font-size:13px}.pg-icon{font-family:Georgia,serif;font-size:44px;font-weight:700;color:#c9a24b;border:1px solid rgba(201,162,75,.65);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;background:rgba(8,24,44,.35)}.pg-sector{text-transform:none;letter-spacing:.02em}.pg-note{font-size:11px;opacity:.85}.portal-gradient{background:linear-gradient(135deg,#08182c,#123c5c)}:focus-visible{outline:3px solid #c9a24b;outline-offset:2px}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Unslop homepage pass 24 Dec 2026 — scoped to body.unslop-home only.
+   Direction: direct, local, price-first. Quiet navy chrome, gold only as
+   a rule/label accent, real listing photos and prices carry the colour. */
+.unslop-home h1,.unslop-home h2{font-weight:600;letter-spacing:-.01em}
+.unslop-home .section-heading h2{font-size:30px}
+.unslop-home .portal-hero{background:#08182c;text-align:left;padding:52px 5vw 60px}
+.unslop-home .portal-hero h1{max-width:760px;font-size:clamp(32px,5vw,52px);line-height:1.12}
+.unslop-home .hero-sub{max-width:680px;color:#d7e0ec;font-size:17px;line-height:1.6;margin:0}
+.unslop-home .search-card{margin:28px 0 0;border-radius:14px;box-shadow:0 10px 28px rgba(8,24,44,.22)}
+.unslop-home .tabs a.active{box-shadow:none}
+.unslop-home .search-form label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#5c6a7d}
+.unslop-home .search-form input,.unslop-home .search-form select{border-radius:10px}
+.unslop-home .btn-search,.unslop-home .btn{border-radius:10px;font-weight:600}
+.unslop-home .btn-gold{background:#c9a24b}
+.unslop-home .chips a{border-color:#e3e8f2;font-weight:500}
+.unslop-home .section{padding:48px 5vw}
+.unslop-home .cat-card{border-radius:12px;border-left:3px solid #c9a24b;padding:20px;transition:border-color .18s ease}
+.unslop-home .cat-card:hover{transform:none;box-shadow:none;border-color:#c9a24b}
+.unslop-home .cat-card strong{font-size:18px;font-weight:600}
+.unslop-home .cat-card small{line-height:1.5}
+.unslop-home .portal-card,.unslop-home .listing-card{border-radius:12px;box-shadow:none}
+.unslop-home .portal-badge{text-transform:none;letter-spacing:.01em;font-weight:600;box-shadow:none;border-radius:6px}
+.unslop-home .badge{letter-spacing:.01em;font-weight:600;border-radius:6px}
+.unslop-home .portal-price,.unslop-home .price{font-weight:700;font-variant-numeric:tabular-nums}
+.unslop-home .sector-grid{display:flex;flex-wrap:wrap;gap:8px}
+.unslop-home .sector-grid a{display:inline-flex;align-items:baseline;gap:6px;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px}
+.unslop-home .sector-grid a:hover{border-color:#c9a24b;background:#fffdf6}
+.unslop-home .why-grid{gap:0 40px}
+.unslop-home .why-grid div{background:transparent;border-radius:0;border-top:1px solid #e3e8f2;padding:20px 0}
+.unslop-home .why-grid strong{font-weight:600}
+.unslop-home .calc-mini-card{border-top:1px solid #e3e8f2;border-radius:12px;box-shadow:none}
+.unslop-home .contact-details span{letter-spacing:.01em;font-size:13px;color:#5c6a7d;font-weight:600}
+.unslop-home .eyebrow{color:#8a6d1f;font-weight:600}
+@media(max-width:640px){
+.unslop-home .portal-hero{padding:36px 16px 44px}
+.unslop-home .portal-hero h1{font-size:32px}
+.unslop-home .hero-sub{font-size:16px}
+.unslop-home .section{padding:40px 16px}
+.unslop-home .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+.unslop-home .cat-card{padding:16px}
+.unslop-home .cat-card strong{font-size:16px}
+.unslop-home .section-heading h2{font-size:26px}
+}
