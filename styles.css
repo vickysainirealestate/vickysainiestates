@@ -385,3 +385,39 @@ html,body{overflow-x:clip!important;max-width:100%}
  .tabs a{flex:1 1 0!important;min-width:0!important;padding:8px 2px!important;font-size:13px!important;white-space:nowrap}
  .search-card{width:100%!important}
 }
+
+/* Desktop fix 31 Dec 2026 — banner not cropped, header fits, WA logo clear */
+@media(min-width:641px){
+ .offer-top{max-width:1180px;padding:14px 24px 0}
+ .offer-top-img{width:100%;height:auto;aspect-ratio:1400/583;object-fit:contain;object-position:center;background:#f7ead2}
+}
+@media(min-width:901px){
+ .site-header{padding:9px 2vw;gap:14px}
+ .brand{flex:none;gap:8px;min-width:0}
+ .brand-logo{height:38px;width:auto}
+ .brand strong{font-size:17px;white-space:nowrap}
+ .brand small{font-size:8px;letter-spacing:.16em}
+ .header-pill{margin-left:0;font-size:12.5px;padding:7px 11px;gap:5px;flex:none}
+ .header-pill span{font-size:10px;padding:1px 6px}
+ .nav{gap:15px;font-size:14px;margin-left:auto}
+ .nav a{white-space:nowrap}
+ .nav .nav-cta{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;background:#1d9d57;color:#fff!important;flex:none}
+ .nav .nav-cta svg{width:18px;height:18px;fill:#fff;flex:none;display:block}
+}
+@media(min-width:901px) and (max-width:1280px){
+ .site-header{padding:8px 14px;gap:10px}
+ .brand-logo{height:34px}
+ .brand strong{font-size:15px}
+ .brand small{display:none}
+ .header-pill{font-size:11.5px;padding:6px 9px}
+ .nav{gap:11px;font-size:13px}
+ .nav .nav-cta{padding:8px 12px}
+}
+@media(min-width:901px) and (max-width:1080px){
+ .brand span{display:none}
+ .header-pill{font-size:11px;padding:6px 8px}
+ .nav{gap:10px;font-size:12.5px}
+}
+.floating-wa{background:#25d366!important;color:#fff!important;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.floating-wa svg{width:34px;height:34px;fill:#fff;color:#fff;display:block}
+@media(max-width:640px){.floating-wa svg{width:31px;height:31px}}
