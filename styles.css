@@ -369,3 +369,19 @@ img,video,iframe{max-width:100%}
  .header-pill{font-size:10.5px;padding:5px 7px}
  .icon-cats a{font-size:11px}
 }
+
+/* Definitive mobile fit 31 Dec 2026 v2 — header/tabs fit 320px, no snow */
+html,body{overflow-x:clip!important;max-width:100%}
+@media(max-width:480px){
+ .site-header{padding:6px 8px!important;gap:5px!important;flex-wrap:nowrap!important}
+ .brand{gap:5px!important;min-width:0!important;flex:none}
+ .brand-logo{height:28px!important;width:auto!important}
+ .brand strong{font-size:13px!important;white-space:nowrap}
+ .brand small{display:none!important}
+ .header-pill{font-size:10px!important;padding:5px 7px!important;gap:3px!important;margin-left:auto}
+ .header-pill span{font-size:8.5px!important;padding:1px 5px!important}
+ .menu-toggle{width:32px!important;height:32px!important;border-radius:8px!important;font-size:16px!important;flex:none!important}
+ .tabs{margin:0!important;max-width:none!important;width:100%!important;padding:4px!important;gap:3px!important}
+ .tabs a{flex:1 1 0!important;min-width:0!important;padding:8px 2px!important;font-size:13px!important;white-space:nowrap}
+ .search-card{width:100%!important}
+}
