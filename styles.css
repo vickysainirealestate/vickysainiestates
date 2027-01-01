@@ -421,3 +421,12 @@ html,body{overflow-x:clip!important;max-width:100%}
 .floating-wa{background:#25d366!important;color:#fff!important;border:2px solid #fff;box-shadow:0 10px 26px rgba(0,0,0,.32)}
 .floating-wa svg{width:34px;height:34px;fill:#fff;color:#fff;display:block}
 @media(max-width:640px){.floating-wa svg{width:31px;height:31px}}
+
+/* 2027-01-01 mobile menu WhatsApp icon fix + floating labels */
+.nav .nav-cta{display:inline-flex;align-items:center;gap:7px}
+.nav .nav-cta svg{width:20px!important;height:20px!important;max-width:20px;max-height:20px;flex:none;display:block;fill:currentColor}
+.nav svg{max-width:24px;max-height:24px}
+.floating-wa::after{content:"Chat on WhatsApp";position:absolute;right:66px;top:50%;transform:translateY(-50%);background:#fff;color:#08182c;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none;animation:waLabel 6s ease forwards}
+.floating-ai::after{content:"Ask AI";position:absolute;right:66px;top:50%;transform:translateY(-50%);background:#fff;color:#08182c;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none;animation:waLabel 6s ease forwards}
+@keyframes waLabel{0%,80%{opacity:1}100%{opacity:0;visibility:hidden}}
+.floating-wa{overflow:visible}
